@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="330" viewBox="0 0 760 330">
+<rect width="760" height="330" rx="14" fill="#fffdf9"/>
+<g fill="none" stroke-linecap="round" stroke-width="5">
+<path d="M30 72 C130 80 158 91 231 111 S312 147 355 159 C400 167 417 142 445 148 S490 173 512 158 S555 144 585 158 S630 171 662 154 S706 150 731 158" stroke="#234d72"/>
+<path d="M30 249 C130 241 158 225 231 202 S319 171 355 159 C400 151 417 176 445 170 S490 145 512 160 S555 176 585 162 S630 148 662 166 S706 170 731 162" stroke="#aa4936"/>
+</g>
+<g stroke="#9a9389" stroke-width="2"><path d="M420 152v16m12-20v23m12-20v18m23-14v10m14-11v13m50-16v18m12-21v24m13-23v22m47-17v13m15-18v20m13-21v20m50-19v21m14-20v20"/></g>
+<path d="M318 140 Q333 119 349 132 L375 151 Q383 159 374 168 L347 185 Q328 197 319 182 L332 160Z" fill="#d9ae5c" stroke="#765418" stroke-width="2"/>
+<g fill="#a8c4d8" stroke="#345975" stroke-width="2"><ellipse cx="93" cy="80" rx="16" ry="10" transform="rotate(8 93 80)"/><ellipse cx="129" cy="87" rx="16" ry="10" transform="rotate(12 129 87)"/><ellipse cx="165" cy="95" rx="16" ry="10" transform="rotate(15 165 95)"/><ellipse cx="104" cy="238" rx="16" ry="10" transform="rotate(-10 104 238)"/><ellipse cx="143" cy="228" rx="16" ry="10" transform="rotate(-15 143 228)"/></g>
+<path d="M549 139 Q538 111 562 108 Q581 106 588 132 M551 179 Q559 202 579 194 Q595 188 591 174" stroke="#86657a" stroke-width="12" fill="none" stroke-linecap="round"/>
+<g font-family="Microsoft YaHei,Arial,sans-serif" fill="#252c36" font-size="19">
+<text x="30" y="38">已打开的单链</text><text x="300" y="38">复制叉口</text><text x="541" y="38">前方的双链</text>
+<text x="30" y="153">单链结合蛋白</text><text x="30" y="180" font-size="15">覆盖单链，阻止回配</text>
+<text x="297" y="249">解旋酶</text><text x="297" y="274" font-size="15">分开两条母链</text>
+<text x="526" y="249">拓扑异构酶</text><text x="526" y="274" font-size="15">暂时切链、松解扭转、重封</text>
+<text x="357" y="85" font-size="15">复制叉前进方向</text>
+</g>
+<g fill="none" stroke="#5f6469" stroke-width="1.9"><path d="M95 134l18-37m223 130 3-37m225 38 9-28M355 97h112l-8-6m8 6-8 6"/></g>
+</svg>
