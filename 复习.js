@@ -11,7 +11,7 @@ for(let stage of all('.stage')){
  stage.prepend(controls);show(0)
 }
 if(!window.chapters)return;
-const ch=window.chapters;
+const ch=window.chapters,bookList={"00": ["绪论", "00-绪论/章结构.html"], "01": ["蛋白质化学", "01-蛋白质化学/章结构.html"], "02": ["核酸化学", "02-核酸化学/章结构.html"], "03": ["酶与酶促反应", "03-酶与酶促反应/章结构.html"], "04": ["糖代谢", "04-糖代谢/章结构.html"], "06": ["生物氧化", "06-生物氧化/章结构.html"], "07": ["脂质代谢", "07-脂质代谢/章结构.html"], "08": ["蛋白质消化吸收和氨基酸代谢", "08-蛋白质消化吸收和氨基酸代谢/章结构.html"], "09": ["核苷酸代谢", "09-核苷酸代谢/章结构.html"], "10": ["代谢的整合与调节", "10-代谢的整合与调节/章结构.html"], "12.1": ["DNA 生物合成（第一讲）", "D1-DNA 生物合成（第一讲）/章结构.html"], "12.2": ["DNA 生物合成（第二讲）", "D2-DNA 生物合成（第二讲）/章结构.html"], "13": ["DNA 损伤与修复", "DR-DNA 损伤与修复/章结构.html"], "14": ["RNA 生物合成", "RN-RNA 生物合成/章结构.html"], "20": ["细胞信号转导", "20-细胞信号转导/章结构.html"], "17": ["肝的生物化学", "25-肝的生物化学/章结构.html"], "15": ["蛋白质生物合成", "15-蛋白质生物合成/章结构.html"], "16": ["基因表达调控", "16-基因表达调控/章结构.html"], "19": ["DNA 重组和重组 DNA 技术", "19-DNA 重组和重组 DNA 技术/章结构.html"], "23": ["癌基因与抑癌基因", "23-癌基因与抑癌基因/章结构.html"], "27": ["组学与系统生物学", "27-组学与系统生物学/章结构.html"]};
 if(here)set('last',here);
 function refresh(){
  const last=get('last'),saved=$('#saved');
@@ -31,12 +31,18 @@ for(const card of all('.case')){
 refresh();addEventListener('pageshow',refresh);addEventListener('storage',refresh);
 const box=$('#find'),hits=$('.hits');
 const norm=q=>q.normalize('NFKC').toLowerCase().replace(/[\s·\-–、_（）()]/g,'').replaceAll('β','beta').replaceAll('α','alpha').replaceAll('γ','gamma').replaceAll('′',"'");
-const alias={'tca':'三羧酸循环','krebs':'三羧酸循环','柠檬酸循环':'三羧酸循环','糖酵解':'糖酵解','复制泡':'复制眼','冈崎':'冈崎','hbs':'镰状','还原当量':'还原当量','pentose':'磷酸戊糖','gluconeogenesis':'糖异生','betaoxidation':'beta氧化','pka':'蛋白激酶a','线粒体电子传递链':'呼吸链','嘌呤补救':'嘌呤补救合成','尿素循环':'鸟氨酸循环','反向转录':'反转录','嘌呤回收':'嘌呤补救合成'};
+const alias={'lac':'乳糖操纵子','trp':'色氨酸操纵子','p53':'p53','原癌基因的活化':'原癌基因活化','rna测序':'rnaseq','肿瘤抑制基因':'抑癌基因','tca':'三羧酸循环','krebs':'三羧酸循环','柠檬酸循环':'三羧酸循环','糖酵解':'糖酵解','复制泡':'复制眼','冈崎':'冈崎','hbs':'镰状','还原当量':'还原当量','pentose':'磷酸戊糖','gluconeogenesis':'糖异生','betaoxidation':'beta氧化','pka':'蛋白激酶a','线粒体电子传递链':'呼吸链','嘌呤补救':'嘌呤补救合成','尿素循环':'鸟氨酸循环','反向转录':'反转录','嘌呤回收':'嘌呤补救合成'};
 let idx;
 function search(){
  hits.replaceChildren();const q=norm(box.value);if(!q)return;
  if(!idx)idx=window.terms.map(([k,id,t,s])=>({k,id,t,s,h:norm(t),body:norm(s)}));
  const qs=[q,alias[q]].filter(Boolean),out=[];
+ for(const [num,[title,file]] of Object.entries(bookList)){
+ const numeric=q.replace(/^第/,'').replace(/章$/,'');
+ if(num===numeric || norm(title).includes(q) || norm(num+title)===q || (num==='27'&&q==='组学与医学')){
+ out.push([num===numeric||q===norm(title)?8:2,file,num+'　'+title,'章首结构图与分节目录'])
+ }
+ }
  for(const k in ch)if(qs.some(q=>norm(ch[k][1]).includes(q)))out.push([2,ch[k][0],ch[k][1],'本节全文']);
  for(let {k,id,t,s,h,body} of idx){
  let n=qs.find(q=>h.includes(q)||body.includes(q));if(!n)continue;

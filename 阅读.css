@@ -63,4 +63,13 @@ article [id]:target,.case:target,.tour:target{outline:2px solid var(--gold);outl
 .contrast tbody th{background:var(--bluebg);color:var(--blue);text-align:left}
 .contrast:target{outline:2px solid var(--gold);outline-offset:2px}.contrast nav{margin-top:15px}
 @media(max-width:640px){.contrast table,.contrast tbody,.contrast tr,.contrast th,.contrast td{display:block;width:100%;max-width:100%;font-size:15px}.contrast thead{display:none}.contrast tr{margin:12px 0}.contrast th:first-child{width:auto}.contrast td:before{display:block;content:attr(data-name);color:var(--wine);font-weight:bold;font-size:13px}}
-
+.logic,.pairing{display:grid;gap:8px;text-align:center;background:var(--bg);padding:15px;border-radius:10px}
+.logic span{font-weight:bold;background:var(--bluebg);padding:8px;border-radius:7px;color:var(--blue)}
+.logic span+span:before{content:"↓";display:block;color:var(--wine)}
+.pairing>div{display:flex;gap:5px;align-items:center;margin:12px 0}
+.pairing span{flex:1;font-weight:700;border:1px solid var(--strong);border-radius:5px;padding:8px 1px}
+.pairing .bound{background:var(--wine);color:var(--paper)}
+.pairing .covered{background:var(--blue);color:var(--paper)}
+.pairing small{font-size:14px;color:var(--ink)}
+article>.trail{padding:12px;background:var(--bluebg);border-radius:10px}
+article>.trail span{max-width:100%;overflow-wrap:anywhere}
